@@ -19,8 +19,8 @@
   ],
   "name":"Room2",
   "parent":{
-    "name":"BLANK GAME",
-    "path":"BLANK GAME.yyp",
+    "name":"Network",
+    "path":"Network.yyp",
   },
   "parentRoom":null,
   "physicsSettings":{

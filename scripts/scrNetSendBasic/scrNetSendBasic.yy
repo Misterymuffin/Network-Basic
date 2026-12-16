@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scrNetSendBasic",
   "parent":{
-    "name":"BLANK GAME",
-    "path":"BLANK GAME.yyp",
+    "name":"Network",
+    "path":"Network.yyp",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

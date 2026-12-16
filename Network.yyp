@@ -1,6 +1,6 @@
 {
   "$GMProject":"v1",
-  "%Name":"BLANK GAME",
+  "%Name":"Network",
   "AudioGroups":[
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
@@ -17,7 +17,7 @@
   "MetaData":{
     "IDEVersion":"2026.0.0.16",
   },
-  "name":"BLANK GAME",
+  "name":"Network",
   "resources":[
     {"id":{"name":"objClient","path":"objects/objClient/objClient.yy",},},
     {"id":{"name":"Object1","path":"objects/Object1/Object1.yy",},},

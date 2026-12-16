@@ -1,0 +1,15 @@
+{
+  "FolderOrderSettings":[],
+  "ResourceOrderSettings":[
+    {"name":"objClient","order":7,"path":"objects/objClient/objClient.yy",},
+    {"name":"Object1","order":1,"path":"objects/Object1/Object1.yy",},
+    {"name":"objServer","order":3,"path":"objects/objServer/objServer.yy",},
+    {"name":"Room2","order":8,"path":"rooms/Room2/Room2.yy",},
+    {"name":"scrGarbageDelete","order":10,"path":"scripts/scrGarbageDelete/scrGarbageDelete.yy",},
+    {"name":"scrNetSendBasic","order":6,"path":"scripts/scrNetSendBasic/scrNetSendBasic.yy",},
+    {"name":"scrNetworkConfig","order":9,"path":"scripts/scrNetworkConfig/scrNetworkConfig.yy",},
+    {"name":"sprCode","order":4,"path":"sprites/sprCode/sprCode.yy",},
+    {"name":"sprMain","order":5,"path":"sprites/sprMain/sprMain.yy",},
+    {"name":"sprPlayer","order":2,"path":"sprites/sprPlayer/sprPlayer.yy",},
+  ],
+}
