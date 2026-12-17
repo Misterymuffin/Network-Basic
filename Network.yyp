@@ -18,6 +18,7 @@
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"Network.zip","CopyToMask":-1,"filePath":"datafiles","name":"Network.zip","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"data.win","CopyToMask":-1,"filePath":"datafiles/Network","name":"data.win","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"Network.zip","CopyToMask":-1,"filePath":"datafiles/Network","name":"Network.zip","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"new_blank.exe","CopyToMask":-1,"filePath":"datafiles/Network","name":"new_blank.exe","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"options.ini","CopyToMask":-1,"filePath":"datafiles/Network","name":"options.ini","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],

@@ -1,15 +1,14 @@
 var NetType = ds_map_find_value(async_load, "type")
 
-show_debug_message(ds_map_keys_to_array(async_load))
-
 switch NetType{
 	case network_type_connect:
 		var socketConnect = ds_map_find_value(async_load, "socket")
 		ds_list_add(SocketList, socketConnect)
 		NetMainSendFull(socketConnect, ServerCMD.Main_NetLinkUpdate, socketConnect)
+		
 		var NewClient = instance_create_depth(0,0,0,objClientDummy)
 		with (NewClient){
-			ClientID = socketConnect	
+			self.ClientID = socketConnect	
 		}
 	break
 	case network_type_disconnect:
@@ -42,7 +41,7 @@ switch NetType{
 			if (Data.HotNet){
 				switch Data.CMD {
 					case ClientCMD.Hot_NetLink:
-						show_debug_message(["Hot NetLink From: ", Data.SocketID])
+						//show_debug_message(["Hot NetLink From: ", Data.SocketID])
 						var findLifeLine = ds_map_exists(Hot_LifeLine, Data.SocketID)
 						if (findLifeLine){
 							ds_map_replace(Hot_LifeLine, Data.SocketID, current_time)
@@ -52,8 +51,8 @@ switch NetType{
 						NetHotSendFull(socket, IP, Port, ServerCMD.Hot_NetLink)
 						
 					break
-					case ClientCMD.Hot_UpdateReq:
-						var NewPos = [0,0]
+					case ClientCMD.Hot_UpdatePos:
+						var NewPos = [0,0,-1]
 						with (objClientDummy){
 							if (self.ClientID == Data.SocketID){
 								var GotoX = Data.Arg1
@@ -62,21 +61,25 @@ switch NetType{
 									GotoX = GotoX * (sqrt(2)/2)
 									GotoY = GotoY * (sqrt(2)/2)
 								}
-								move_and_collide(GotoX, GotoY, layer_tilemap_get_id("Collision"))
+								move_and_collide(GotoX, GotoY, [layer_tilemap_get_id("Collision"), objClientDummy])
 								NewPos[0] = self.x
 								NewPos[1] = self.y
+								NewPos[2] = self.ClientID
 							}
 						}
-						show_debug_message(["Deviant:  ", NewPos])
-						NetHotSendFull(socket, IP, Port, ServerCMD.Hot_UpdatePos, NewPos[0], NewPos[1])
+						NetHotSendFull(socket, IP, Port, ServerCMD.Hot_UpdatePlayer, NewPos[0], NewPos[1], NewPos[2])
+					break
+					case ClientCMD.Hot_UpdateReq:
+						var UpdateList = []
 						with (objClientDummy){
-							if (self.ClientID == socket){continue}
-							var Tempt = [x,y, ClientID]
-							with(objServer){
-								NetHotSendFull(socket, IP, Port, ServerCMD.Hot_UpdatePlayers, Tempt[0], Tempt[1], Tempt[2])
-							}
+							var Tag = [self.x, self.y, self.ClientID, Data.SocketID]
+							array_push(UpdateList, [self.x, self.y, self.ClientID])
+						}
+						for (var w=0; w<array_length(UpdateList); w++){
+							NetHotSendFull(socket, IP, Port, ServerCMD.Hot_UpdatePlayer, UpdateList[w,0], UpdateList[w,1], UpdateList[w,2])
 						}
 					break
+					
 				}
 			}
 		#endregion

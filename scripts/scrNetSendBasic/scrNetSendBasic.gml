@@ -4,6 +4,7 @@ enum ClientCMD {
 	
 	Hot_NetLink,
 	Hot_UpdateReq,
+	Hot_UpdatePos,
 }
 enum ServerCMD {
 	Null,
@@ -11,7 +12,7 @@ enum ServerCMD {
 	
 	Hot_NetLink,
 	Hot_UpdatePos,
-	Hot_UpdatePlayers,
+	Hot_UpdatePlayer,
 }
 
 
@@ -23,9 +24,9 @@ function BufferDecompose(buffer){
 	struct_set(Decom, "HotNet", buffer_read(buffer, buffer_bool))
 	struct_set(Decom, "SocketID", buffer_read(buffer, buffer_s16))
 	struct_set(Decom, "CMD", buffer_read(buffer, buffer_u8))
-	struct_set(Decom, "Arg1", buffer_read(buffer, buffer_s16))
-	struct_set(Decom, "Arg2", buffer_read(buffer, buffer_s16))
-	struct_set(Decom, "Arg3", buffer_read(buffer, buffer_s16))
+	struct_set(Decom, "Arg1", buffer_read(buffer, buffer_f32))
+	struct_set(Decom, "Arg2", buffer_read(buffer, buffer_f32))
+	struct_set(Decom, "Arg3", buffer_read(buffer, buffer_f32))
 	struct_set(Decom, "Payload", buffer_read(buffer, buffer_string))
 	
 	return Decom
@@ -37,9 +38,9 @@ function NetWriteBuffer(ParityID, Buffer, HotLine, SocketID, CMD, Arg1=-1, Arg2=
 	buffer_write(Buffer, buffer_bool, HotLine)
 	buffer_write(Buffer, buffer_s16, SocketID)
 	buffer_write(Buffer, buffer_u8, CMD)
-	buffer_write(Buffer, buffer_s16, Arg1)
-	buffer_write(Buffer, buffer_s16, Arg2)
-	buffer_write(Buffer, buffer_s16, Arg3)
+	buffer_write(Buffer, buffer_f32, Arg1)
+	buffer_write(Buffer, buffer_f32, Arg2)
+	buffer_write(Buffer, buffer_f32, Arg3)
 	buffer_write(Buffer, buffer_string, Payload)	
 }
 

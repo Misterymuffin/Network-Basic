@@ -6,5 +6,8 @@ if (keyboard_check(vk_down)) {TempY++}
 if (keyboard_check(vk_up))   {TempY--}
 var Deviant = (TempX!=0 && TempY!=0)
 with objClient {
-	NetHotSendBasic(ClientCMD.Hot_UpdateReq, TempX, TempY, Deviant)
+	if (self.Hot_isConnected){
+		NetHotSendBasic(ClientCMD.Hot_UpdatePos, TempX, TempY, Deviant)
+		NetHotSendBasic(ClientCMD.Hot_UpdateReq)
+	}
 }

@@ -2,6 +2,7 @@ if (keyboard_check_pressed(ord("1"))){
 	
 	instance_destroy(objClient)	
 	instance_destroy(objServer)
+	with(objClientDummy){instance_destroy()}
 	
 	instance_create_depth(0,0,0,objServer)
 	
@@ -9,6 +10,7 @@ if (keyboard_check_pressed(ord("1"))){
 	
 	instance_destroy(objClient)
 	instance_destroy(objServer)
+	with(objClientDummy){instance_destroy()}
 	
 	instance_create_depth(0,0,0,objClient)
 }
