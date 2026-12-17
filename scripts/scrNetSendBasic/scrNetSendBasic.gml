@@ -3,12 +3,15 @@ enum ClientCMD {
 	Main_NetCheck,
 	
 	Hot_NetLink,
+	Hot_UpdateReq,
 }
 enum ServerCMD {
 	Null,
 	Main_NetLinkUpdate,
 	
 	Hot_NetLink,
+	Hot_UpdatePos,
+	Hot_UpdatePlayers,
 }
 
 
@@ -96,12 +99,12 @@ function NetWriteBuffer(ParityID, Buffer, HotLine, SocketID, CMD, Arg1=-1, Arg2=
 #region Parity Buffer
 
 	#region Full
-		function NetParitySendFull(ParityID, Socket, IP, Port, CMD, Arg1=-1, Arg2=-1, Arg3=-1, Payload=""){
+		function NetParitySendFull(MainSocket, HotSocket, IP, Port, CMD, Arg1=-1, Arg2=-1, Arg3=-1, Payload=""){
 
 			NetWriteBuffer(ParityID, Buffer, true, -1, CMD, Arg1, Arg2, Arg3, Payload)
-			var AttUDP = network_send_udp(Socket, IP, Port, Buffer, buffer_tell(Buffer))
+			var AttUDP = network_send_udp(HotSocket, IP, Port, Buffer, buffer_tell(Buffer))
 			NetWriteBuffer(ParityID, Buffer, false, -1, CMD, Arg1, Arg2, Arg3, Payload)
-			var AttTCP = network_send_packet(Socket, Buffer, buffer_tell(Buffer))
+			var AttTCP = network_send_packet(MainSocket, Buffer, buffer_tell(Buffer))
 	
 			if (AttUDP>=0){
 				if (AttTCP>=0){show_debug_message(["ParitySend Full Success", CMD, Arg1, Arg2, Arg3])
@@ -116,7 +119,10 @@ function NetWriteBuffer(ParityID, Buffer, HotLine, SocketID, CMD, Arg1=-1, Arg2=
 	#endregion
 
 	#region Basic
-		function NetParitySendBasic(ParityID, CMD, Arg1=-1, Arg2=-1, Arg3=-1, Payload=""){
+		function NetParitySendBasic(CMD, Arg1=-1, Arg2=-1, Arg3=-1, Payload=""){
+			
+			var ParityID = irandom_range(1000000000, 2147483647)
+			
 			
 			NetWriteBuffer(ParityID, Buffer, true, Hot_SocketID, CMD, Arg1, Arg2, Arg3, Payload)
 			var AttUDP = network_send_udp(Hot_Socket, global.IPAddress, Hot_Port, Buffer, buffer_tell(Buffer))
@@ -130,7 +136,7 @@ function NetWriteBuffer(ParityID, Buffer, HotLine, SocketID, CMD, Arg1=-1, Arg2=
 				if (AttTCP>=0){show_debug_message(["ParitySend Basic TCP OK", CMD, Arg1, Arg2, Arg3])
 				} else {show_debug_message(["ParitySend Basic Failed", CMD, Arg1, Arg2, Arg3])}
 			}
-			return {"TCP": AttTCP, "UDP": AttUDP}
+			return {"TCP": AttTCP, "UDP": AttUDP, "ParityID": ParityID}
 	
 		}
 	#endregion

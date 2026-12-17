@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scrNetSendBasic",
   "parent":{
-    "name":"Network",
-    "path":"Network.yyp",
+    "name":"Net Scripts",
+    "path":"folders/Network/Net Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

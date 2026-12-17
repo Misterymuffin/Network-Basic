@@ -14,6 +14,8 @@ Hot_SocketID = -1
 Hot_isConnected = false
 Hot_LifeLine = [0,0]
 
+ParityTicket = []
+
 BuffSize = 1;
 BuffType = buffer_grow;
 BuffAlignment = 1;

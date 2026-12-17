@@ -19,3 +19,5 @@ BuffAlignment = 1;
 Buffer = buffer_create(BuffSize, BuffType, BuffAlignment);
 
 SocketList = ds_list_create();
+
+//instance_create_depth(0,0,0, objClient)

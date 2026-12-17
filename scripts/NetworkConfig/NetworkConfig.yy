@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"scrNetworkConfig",
+  "%Name":"NetworkConfig",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scrNetworkConfig",
+  "name":"NetworkConfig",
   "parent":{
-    "name":"Network",
-    "path":"Network.yyp",
+    "name":"Net Scripts",
+    "path":"folders/Network/Net Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

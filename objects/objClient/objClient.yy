@@ -13,8 +13,8 @@
   "name":"objClient",
   "overriddenProperties":[],
   "parent":{
-    "name":"Network",
-    "path":"Network.yyp",
+    "name":"Objects",
+    "path":"folders/Network/Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,
