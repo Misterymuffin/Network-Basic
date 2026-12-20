@@ -8,7 +8,10 @@ switch NetType{
 		
 		var NewClient = instance_create_depth(0,0,0,objClientDummy)
 		with (NewClient){
-			self.ClientID = socketConnect	
+			self.ClientID = socketConnect
+		}
+		if (array_contains(KillQueue, socketConnect)){
+			array_delete(KillQueue, array_get_index(KillQueue, socketConnect), 1)
 		}
 	break
 	case network_type_disconnect:
@@ -18,6 +21,7 @@ switch NetType{
 		if (findSocket >= 0){
 			ds_list_delete(SocketList, findSocket)
 		}
+		array_push(KillQueue, socketDisconnect)
 		with (objClientDummy){
 			if (self.ClientID == socketDisconnect){
 				instance_destroy()
@@ -33,9 +37,12 @@ switch NetType{
 		var Port = ds_map_find_value(async_load, "port")
 		
 		var Data = BufferDecompose(buffer)
+		var DataVerify = BufferDataVerify(Data)
 		
 		show_debug_message("Server Received from {" + string(Data.SocketID) + "}: ")
 		show_debug_message(Data)
+		show_debug_message(DataVerify)
+		if (!DataVerify){exit}
 		
 		#region HotNet
 			if (Data.HotNet){
@@ -45,8 +52,10 @@ switch NetType{
 						var findLifeLine = ds_map_exists(Hot_LifeLine, Data.SocketID)
 						if (findLifeLine){
 							ds_map_replace(Hot_LifeLine, Data.SocketID, current_time)
+							ds_map_replace(Hot_IPPorts, socket, {"IP":IP, "Port":Port})
 						} else {
-							ds_map_add(Hot_LifeLine, Data.SocketID, current_time)	
+							ds_map_add(Hot_LifeLine, Data.SocketID, current_time)
+							ds_map_add(Hot_IPPorts, socket, {"IP":IP, "Port":Port})
 						}
 						NetHotSendFull(socket, IP, Port, ServerCMD.Hot_NetLink)
 						
@@ -89,9 +98,15 @@ switch NetType{
 				switch Data.CMD {
 					case ClientCMD.Null:
 					break
+					
+					case ClientCMD.Main_ChatMSG:
+						array_push(objChatManager.Chat, Data.Payload)
+						NetMainSendFullBroadCast(ServerCMD.Main_ChatMSG, -1, -1, -1, Data.Payload)
+					break
 				}
 			}
 		
 		#endregion
+		
 	break
 }

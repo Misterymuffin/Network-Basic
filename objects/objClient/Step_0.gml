@@ -1,5 +1,7 @@
 if (Hot_SocketID != -1 && Hot_LifeLine == -1){NetHotSendBasic(ClientCMD.Hot_NetLink)}
 
+show_debug_message(ParityTicket)
+
 Hot_LifeLine++
 if (NET_LIFELINE_BPM < Hot_LifeLine && Hot_SocketID != -1){
 	NetHotSendBasic(ClientCMD.Hot_NetLink)

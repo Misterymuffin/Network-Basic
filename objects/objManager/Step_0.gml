@@ -13,4 +13,6 @@ if (keyboard_check_pressed(ord("1"))){
 	with(objClientDummy){instance_destroy()}
 	
 	instance_create_depth(0,0,0,objClient)
+} else if (keyboard_check_pressed(ord("3"))){
+	instance_create_depth(50,50,0,objClient)
 }

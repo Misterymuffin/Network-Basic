@@ -14,3 +14,9 @@ for (var i=0; i<array_length(keys); i++){
 		ds_map_delete(Hot_LifeLine, keys[i])	
 	}
 }
+show_debug_message(["KillQueue", KillQueue])
+if (array_length(KillQueue) > 0){
+	for (var k=0; k<array_length(KillQueue); k++){
+		NetHotSendFullBroadCast(ServerCMD.Hot_KillPlayer, KillQueue[k])
+	}
+}

@@ -12,6 +12,9 @@ Hot_NetType = network_socket_udp;
 Hot_Port = 65100;
 Hot_Net = network_create_server(Hot_NetType, Hot_Port, NET_MAXCLIENTS);
 Hot_LifeLine = ds_map_create();
+Hot_IPPorts = ds_map_create();
+
+KillQueue = []
 
 BuffSize = 1;
 BuffType = buffer_grow;

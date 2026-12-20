@@ -4,6 +4,9 @@ switch NetType{
 	case network_type_data:
 		var buffer = ds_map_find_value(async_load, "buffer")
 		var Data = BufferDecompose(buffer)
+		show_debug_message(Data)
+		var DataVerify = BufferDataVerify(Data)
+		if (!DataVerify){exit}
 		
 		#region HotNet
 		
@@ -33,6 +36,13 @@ switch NetType{
 							}
 						}
 					break
+					case ServerCMD.Hot_KillPlayer:
+						with (objClientDummy){
+							if (self.ClientID == Data.Arg1){
+								instance_destroy()	
+							}
+						}
+					break
 				}
 			}
 		
@@ -45,6 +55,10 @@ switch NetType{
 					case ServerCMD.Main_NetLinkUpdate:
 						Main_isConnected = true
 						Hot_SocketID = Data.Arg1
+					break
+					case ServerCMD.Main_ChatMSG:
+						array_insert(objChatManager.Chat, 0, Data.Payload)
+						objChatManager.alarm[0] = 300
 					break
 				}
 					

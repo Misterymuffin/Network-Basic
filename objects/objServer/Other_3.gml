@@ -5,3 +5,4 @@ buffer_delete(Buffer)
 
 ds_list_destroy(SocketList)
 ds_map_destroy(Hot_LifeLine)
+ds_map_destroy(Hot_IPPorts)

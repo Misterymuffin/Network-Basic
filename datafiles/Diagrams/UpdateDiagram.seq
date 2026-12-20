@@ -1,0 +1,19 @@
+title Player Update
+
+actor Player
+participant Client
+participant TCP Server
+participant UDP Server
+
+Player-->+Client: Hot_UpdatePos
+Client->-UDP Server: Hot_UpdatePos
+Player-->+Client: Hot_UpdateReq
+Client->-UDP Server: Hot_UpdateReq
+loop Update Send For Every Client
+  UDP Server->+Client: Hot_UpdatePlayer
+  UDP Server->Client: Hot_UpdatePlayer
+  UDP Server->Client: Hot_UpdatePlayer
+end
+Client->-Player: Updated Players
+
+

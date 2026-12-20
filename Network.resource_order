@@ -4,6 +4,7 @@
     {"name":"Objects","order":1,"path":"folders/Network/Objects.yy",},
   ],
   "ResourceOrderSettings":[
+    {"name":"objChatManager","order":5,"path":"objects/objChatManager/objChatManager.yy",},
     {"name":"objClientDummy","order":3,"path":"objects/objClientDummy/objClientDummy.yy",},
     {"name":"objManager","order":2,"path":"objects/objManager/objManager.yy",},
     {"name":"objPlayer","order":4,"path":"objects/objPlayer/objPlayer.yy",},

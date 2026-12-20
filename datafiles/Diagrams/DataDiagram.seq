@@ -1,0 +1,18 @@
+title MHPP Connection Procedure
+
+participant Client
+participant TCP Server
+participant UDP Server
+
+Client->+TCP Server: TCP Connect
+TCP Server->-Client: SocketID Update
+
+loop UDP NetLink Loop
+  Client->UDP Server: Hot_NetLink
+  UDP Server->Client: Hot_NetLink
+end
+loop TCP NetLink Check
+  Client->TCP Server: Main_NetCheck
+end
+
+
