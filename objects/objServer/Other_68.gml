@@ -52,10 +52,10 @@ switch NetType{
 						var findLifeLine = ds_map_exists(Hot_LifeLine, Data.SocketID)
 						if (findLifeLine){
 							ds_map_replace(Hot_LifeLine, Data.SocketID, current_time)
-							ds_map_replace(Hot_IPPorts, socket, {"IP":IP, "Port":Port})
+							ds_map_replace(Hot_IPPorts, socket, {"IP":IP, "Port":Port, "Name": Data.Payload})
 						} else {
 							ds_map_add(Hot_LifeLine, Data.SocketID, current_time)
-							ds_map_add(Hot_IPPorts, socket, {"IP":IP, "Port":Port})
+							ds_map_add(Hot_IPPorts, socket, {"IP":IP, "Port":Port, "Name": Data.Payload})
 						}
 						NetHotSendFull(socket, IP, Port, ServerCMD.Hot_NetLink)
 						

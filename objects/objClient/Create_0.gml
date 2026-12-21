@@ -1,5 +1,6 @@
 //#macro IPAddress "127.0.0.1" //servers IP Address
 global.IPAddress = get_string("Server IP: ", "127.0.0.1") //servers IP Address
+UserName = get_string("Username: ", "")
 
 Main_NetType = network_socket_tcp;
 Main_Port = 64100;
