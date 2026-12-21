@@ -18,6 +18,10 @@ if (ChatOn[0]){
 			NetMainSendBasic(ClientCMD.Main_ChatMSG, -1, -1, -1, UserName + ": " + keyboard_string)	
 		}
 		ChatOn = [false, 0]
-		alarm[0] = 300
+		alarm[0] = CHT_HOLDUPTIME
 	}
+}
+
+if (array_length(Chat) > CHT_MAXMSGAMOUNT){
+	array_pop(Chat)	
 }

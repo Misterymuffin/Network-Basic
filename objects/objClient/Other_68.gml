@@ -27,12 +27,14 @@ switch NetType{
 								self.x = Data.Arg1
 								self.y = Data.Arg2
 								self.ClientID = Data.Arg3
+								self.Username = Data.Payload
 							}
 						}
 						if (!ExistenceCheck && Data.Arg3!=-1){
 							var NewJoin = instance_create_depth(Data.Arg1, Data.Arg2,0, objClientDummy)	
 							with (NewJoin){
 								ClientID = Data.Arg3
+								Username = Data.Payload
 							}
 						}
 					break
@@ -55,10 +57,19 @@ switch NetType{
 					case ServerCMD.Main_NetLinkUpdate:
 						Main_isConnected = true
 						Hot_SocketID = Data.Arg1
+						BlockedNames = string_split(Data.Payload, ";|>")
+						while array_contains(BlockedNames, UserName) && UserName!=""{
+							var StrLast = string_char_at(UserName, string_length(UserName))
+							if (string_digits(StrLast) == StrLast){
+								UserName = string_delete(UserName, string_length(UserName), 1) + string(real(StrLast)+1)
+							} else {
+								UserName = UserName + "1"
+							}
+						}
 					break
 					case ServerCMD.Main_ChatMSG:
 						array_insert(objChatManager.Chat, 0, Data.Payload)
-						objChatManager.alarm[0] = 300
+						objChatManager.alarm[0] = CHT_HOLDUPTIME
 					break
 				}
 					

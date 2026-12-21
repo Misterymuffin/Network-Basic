@@ -4,7 +4,12 @@ switch NetType{
 	case network_type_connect:
 		var socketConnect = ds_map_find_value(async_load, "socket")
 		ds_list_add(SocketList, socketConnect)
-		NetMainSendFull(socketConnect, ServerCMD.Main_NetLinkUpdate, socketConnect)
+		var NamesInUse = ""
+		with (objClientDummy){
+			NamesInUse += ";|>" + self.Username
+		}
+		
+		NetMainSendFull(socketConnect, ServerCMD.Main_NetLinkUpdate, socketConnect, -1, -1, NamesInUse)
 		
 		var NewClient = instance_create_depth(0,0,0,objClientDummy)
 		with (NewClient){
@@ -57,6 +62,11 @@ switch NetType{
 							ds_map_add(Hot_LifeLine, Data.SocketID, current_time)
 							ds_map_add(Hot_IPPorts, socket, {"IP":IP, "Port":Port, "Name": Data.Payload})
 						}
+						with (objClientDummy){
+							if (self.ClientID == Data.SocketID){
+								self.Username = Data.Payload
+							}
+						}
 						NetHotSendFull(socket, IP, Port, ServerCMD.Hot_NetLink)
 						
 					break
@@ -82,10 +92,10 @@ switch NetType{
 						var UpdateList = []
 						with (objClientDummy){
 							var Tag = [self.x, self.y, self.ClientID, Data.SocketID]
-							array_push(UpdateList, [self.x, self.y, self.ClientID])
+							array_push(UpdateList, [self.x, self.y, self.ClientID, self.Username])
 						}
 						for (var w=0; w<array_length(UpdateList); w++){
-							NetHotSendFull(socket, IP, Port, ServerCMD.Hot_UpdatePlayer, UpdateList[w,0], UpdateList[w,1], UpdateList[w,2])
+							NetHotSendFull(socket, IP, Port, ServerCMD.Hot_UpdatePlayer, UpdateList[w,0], UpdateList[w,1], UpdateList[w,2], UpdateList[w,3])
 						}
 					break
 					

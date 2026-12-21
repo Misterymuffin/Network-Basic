@@ -1,6 +1,7 @@
 //#macro IPAddress "127.0.0.1" //servers IP Address
 global.IPAddress = get_string("Server IP: ", "127.0.0.1") //servers IP Address
 UserName = get_string("Username: ", "")
+BlockedNames = []
 
 Main_NetType = network_socket_tcp;
 Main_Port = 64100;
@@ -15,8 +16,6 @@ Hot_SocketID = -1
 Hot_isConnected = false
 Hot_LifeLine = -1
 Hot_LifeLineAverage = -1
-
-ParityTicket = []
 
 BuffSize = 1;
 BuffType = buffer_grow;
